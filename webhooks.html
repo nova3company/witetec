@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webhooks - Fintech Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="logo.png" alt="Logo">
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="financeiro.html" class="nav-item">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <span>Financeiro</span>
+                </a>
+                <a href="extrato.html" class="nav-item">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <span>Extrato</span>
+                </a>
+                <a href="disputas.html" class="nav-item">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Disputas</span>
+                </a>
+                <a href="integracoes.html" class="nav-item">
+                    <i class="fa-solid fa-link"></i>
+                    <span>Integrações</span>
+                </a>
+                <a href="webhooks.html" class="nav-item active">
+                    <i class="fa-solid fa-circle-nodes"></i>
+                    <span>Webhooks</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Juan Be...</span>
+                        <span class="user-sub">juanbenedit...</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right-from-bracket logout-icon"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 class="page-title">Webhooks</h1>
+            </header>
+
+            <div class="content-wrapper webhooks-container">
+                <h1 class="webhooks-header">Webhooks</h1>
+
+                <div class="stats-row">
+                    <!-- Inativos Card -->
+                    <div class="stat-card-wh purple">
+                        <span class="label">Inativos</span>
+                        <span class="value">0</span>
+                        <div class="side-bar"></div>
+                    </div>
+
+                    <!-- Ativos Card -->
+                    <div class="stat-card-wh blue">
+                        <span class="label">Ativos</span>
+                        <span class="value">1</span>
+                        <div class="side-bar"></div>
+                    </div>
+
+                    <!-- Doc Banner -->
+                    <div class="doc-banner">
+                        <div class="doc-text">
+                            API de Webhooks – Receba notificações em tempo real dos eventos
+                        </div>
+                        <button class="doc-btn">Acessar documentação</button>
+                    </div>
+                </div>
+
+                <div class="actions-row">
+                    <button class="new-webhook-btn">
+                        <i class="fa-solid fa-plus"></i> Novo Webhook
+                    </button>
+                    <div class="info-alert">
+                        <i class="fa-regular fa-circle-xmark" style="transform: rotate(180deg);"></i>
+                        <i class="fa-solid fa-circle-exclamation" style="display:none;"></i>
+                        <i class="fa-solid fa-circle-info"></i>
+                        Configure os endpoints para receber notificação dos eventos
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <table class="wh-table">
+                        <thead>
+                            <tr>
+                                <th>URL</th>
+                                <th>Descrição</th>
+                                <th>Evento</th>
+                                <th>Status</th>
+                                <th>Criado em</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="url-cell">http://host.docker.internal:5678/webhook-test/w...</td>
+                                <td>paga</td>
+                                <td><span class="badge badge-event">Saques</span></td>
+                                <td><span class="badge badge-status">Ativo</span></td>
+                                <td>23/12/2025, 12:54</td>
+                                <td>
+                                    <button class="btn-delete"><i class="fa-regular fa-trash-can"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Webhook Modal -->
+    <div class="modal-overlay" id="webhook-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fa-solid fa-plus"></i> Criar Novo Webhook</h2>
+                <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="form-group">
+                <label>URL do Endpoint *</label>
+                <input type="text" class="form-control" id="wh-url" placeholder="https://seu-site.com/webhook">
+            </div>
+
+            <div class="form-group">
+                <label>Descrição *</label>
+                <input type="text" class="form-control" id="wh-desc" placeholder="Descrição do webhook">
+            </div>
+
+            <div class="form-group">
+                <label>Tipo de Evento *</label>
+                <div class="custom-select" id="wh-event-select">
+                    <div class="select-trigger">
+                        <span id="trigger-text">Selecione o tipo de evento</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="select-options">
+                        <div class="option" data-value="Transações">Transações</div>
+                        <div class="option" data-value="Saques">Saques</div>
+                        <div class="option" data-value="Disputas">Disputas</div>
+                        <div class="option" data-value="Todos os Eventos">Todos os Eventos</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-cancel">Cancelar</button>
+                <button class="btn-confirm" id="btn-create-webhook">Criar Webhook</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

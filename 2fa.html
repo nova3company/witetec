@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificação de Segurança - Fintech Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="two-fa-body">
+    <div class="two-fa-card">
+        <div class="two-fa-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h2>Verificação de Segurança</h2>
+        <p>Enviamos um código de 6 dígitos para o seu e-mail. Por favor, insira-o abaixo para continuar.</p>
+
+        <form id="two-fa-form">
+            <div class="code-inputs">
+                <input type="text" class="code-input" maxlength="1" pattern="\d" required>
+                <input type="text" class="code-input" maxlength="1" pattern="\d" required>
+                <input type="text" class="code-input" maxlength="1" pattern="\d" required>
+                <input type="text" class="code-input" maxlength="1" pattern="\d" required>
+                <input type="text" class="code-input" maxlength="1" pattern="\d" required>
+                <input type="text" class="code-input" maxlength="1" pattern="\d" required>
+            </div>
+
+            <button type="submit" class="two-fa-btn">Verificar</button>
+
+            <div id="2fa-error" class="auth-error">Código de verificação inválido.</div>
+        </form>
+
+        <div class="auth-links">
+            <a href="#" class="auth-link">Não recebeu o código? <strong>Reenviar</strong></a>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrações - Fintech Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 24px;
+        }
+
+        .actions-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .add-api-btn {
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .add-api-btn:hover {
+            background: #333;
+        }
+
+        .info-box {
+            flex: 1;
+            background: #f5f5f5;
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .info-box i {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .table-container {
+            background: #fff;
+            border-radius: 20px;
+            border: 1px solid #e8e8e8;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        .api-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .api-table th {
+            padding: 24px 28px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #888;
+            border-bottom: 1px solid #eee;
+        }
+
+        .api-table td {
+            padding: 24px 28px;
+            font-size: 14px;
+            color: #1a1a1a;
+            border-bottom: 1px solid #eee;
+        }
+
+        .api-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .key-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: monospace;
+            color: #333;
+        }
+
+        .copy-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #666;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .copy-btn:hover {
+            color: #1a1a1a;
+        }
+
+        .status-badge {
+            background: #dcfce7;
+            color: #166534;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .env-badge {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #ef4444;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .delete-btn:hover {
+            color: #dc2626;
+        }
+
+        .delete-btn:hover {
+            color: #dc2626;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background: #1a1a1a;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            color: #22c55e;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="logo.png" alt="Logo">
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="financeiro.html" class="nav-item">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <span>Financeiro</span>
+                </a>
+                <a href="extrato.html" class="nav-item">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <span>Extrato</span>
+                </a>
+                <a href="disputas.html" class="nav-item">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Disputas</span>
+                </a>
+                <a href="integracoes.html" class="nav-item active">
+                    <i class="fa-solid fa-link"></i>
+                    <span>Integrações</span>
+                </a>
+                <a href="webhooks.html" class="nav-item">
+                    <i class="fa-solid fa-circle-nodes"></i>
+                    <span>Webhooks</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Juan Be...</span>
+                        <span class="user-sub">juanbenedit...</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right-from-bracket logout-icon"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 class="page-title">Integrações</h1>
+            </header>
+
+            <div class="content-wrapper">
+                <h2 class="section-title">Chaves de API</h2>
+
+                <div class="actions-bar">
+                    <button class="add-api-btn">
+                        <i class="fa-solid fa-plus"></i> Adicionar
+                    </button>
+                    <div class="info-box">
+                        <i class="fa-regular fa-circle-question"></i>
+                        Utilize estas chaves API para integrar sua operação. Não compartilhe com terceiros
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="api-table">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Chave Secreta</th>
+                                <th>Criado em</th>
+                                <th>Status</th>
+                                <th>Ambiente</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>VoukProject</td>
+                                <td>
+                                    <div class="key-wrapper">
+                                        sk_e40864b...
+                                        <button class="copy-btn"><i class="fa-regular fa-copy"></i></button>
+                                    </div>
+                                </td>
+                                <td>13/05/2025, 21:07</td>
+                                <td><span class="status-badge">Ativo</span></td>
+                                <td><span class="env-badge">Produção</span></td>
+                                <td>
+                                    <button class="delete-btn"><i class="fa-regular fa-trash-can"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+    </div>
+    </main>
+    </div>
+
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Copiado com sucesso!</span>
+    </div>
+    <!-- Modal for Creating New API Key -->
+    <div class="modal-overlay" id="api-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Criar Nova Chave API</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="api-name">Nome da Chave</label>
+                    <input type="text" id="api-name" placeholder="Ex: Integração E-commerce">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" id="modal-cancel">Cancelar</button>
+                <button class="btn-confirm" id="modal-confirm">Criar Chave</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 32px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: #1a1a1a;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #e1e1e1;
+            font-size: 14px;
+            color: #333;
+            outline: none;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            border-color: #1a1a1a;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn-cancel {
+            background: #fff;
+            border: 1px solid #e1e1e1;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a1a1a;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-cancel:hover {
+            background: #f5f5f5;
+            border-color: #d4d4d4;
+        }
+
+        .btn-confirm {
+            background: #111827;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-confirm:hover {
+            background: #000;
+        }
+    </style>
+
+    <script src="script.js"></script>
+    <script>
+        // API Key Management Logic
+        const modal = document.getElementById('api-modal');
+        const openBtn = document.querySelector('.add-api-btn');
+        const closeBtn = document.getElementById('modal-close');
+        const cancelBtn = document.getElementById('modal-cancel');
+        const confirmBtn = document.getElementById('modal-confirm');
+        const apiNameInput = document.getElementById('api-name');
+        const tableBody = document.querySelector('.api-table tbody');
+
+        // Initial Data
+        const defaultKeys = [
+            {
+                id: 'key_' + Math.random().toString(36).substr(2, 9),
+                name: 'VoukProject',
+                secret: 'sk_e40864b' + Math.random().toString(36).substr(2, 20),
+                created: '13/05/2025, 21:07',
+                status: 'Ativo',
+                env: 'Produção'
+            }
+        ];
+
+        // Load keys from LocalStorage or use default
+        function loadKeys() {
+            const storedKeys = localStorage.getItem('apiKeys');
+            if (storedKeys) {
+                return JSON.parse(storedKeys);
+            } else {
+                localStorage.setItem('apiKeys', JSON.stringify(defaultKeys));
+                return defaultKeys;
+            }
+        }
+
+        function saveKeys(keys) {
+            localStorage.setItem('apiKeys', JSON.stringify(keys));
+        }
+
+        function renderTable() {
+            const keys = loadKeys();
+            tableBody.innerHTML = '';
+
+            keys.forEach(key => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${key.name}</td>
+                    <td>
+                        <div class="key-wrapper">
+                            ${key.secret.substr(0, 12)}...
+                            <button class="copy-btn" onclick="copyToClipboard('${key.secret}')" title="Copiar chave">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </td>
+                    <td>${key.created}</td>
+                    <td><span class="status-badge">${key.status}</span></td>
+                    <td><span class="env-badge">${key.env}</span></td>
+                    <td>
+                        <button class="delete-btn" onclick="deleteKey('${key.id}')" title="Excluir">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        function createKey() {
+            const name = apiNameInput.value.trim();
+            if (!name) return;
+
+            const newKey = {
+                id: 'key_' + Math.random().toString(36).substr(2, 9),
+                name: name,
+                secret: 'sk_live_' + Math.random().toString(36).substr(2, 24),
+                created: new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                status: 'Ativo',
+                env: 'Produção'
+            };
+
+            const keys = loadKeys();
+            keys.push(newKey);
+            saveKeys(keys);
+            renderTable();
+            closeModal();
+            apiNameInput.value = '';
+        }
+
+        // Expose functions to global scope for inline onclick handlers
+        window.deleteKey = function (id) {
+            if (confirm('Tem certeza que deseja excluir esta chave API?')) {
+                const keys = loadKeys();
+                const filteredKeys = keys.filter(k => k.id !== id);
+                saveKeys(filteredKeys);
+                renderTable();
+            }
+        };
+
+        window.copyToClipboard = function (text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Chave API copiada para a área de transferência!');
+
+                // Visual feedback on the button if needed
+                const btn = event.currentTarget;
+                const icon = btn.querySelector('i');
+                const originalClass = icon.className;
+                icon.className = 'fa-solid fa-check';
+                icon.style.color = '#22c55e';
+
+                setTimeout(() => {
+                    icon.className = originalClass;
+                    icon.style.color = '';
+                }, 2000);
+            });
+        };
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const messageEl = document.getElementById('toast-message');
+            messageEl.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Modal Logic
+        function openModal() {
+            if (modal) modal.classList.add('show');
+            setTimeout(() => apiNameInput.focus(), 100);
+        }
+
+        function closeModal() {
+            if (modal) modal.classList.remove('show');
+        }
+
+        if (openBtn) openBtn.addEventListener('click', openModal);
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+        if (confirmBtn) confirmBtn.addEventListener('click', createKey);
+
+        // Close on click outside
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', renderTable);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Fintech Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-body">
+    <div class="auth-container">
+        <!-- Form Side -->
+        <div class="auth-form-side">
+            <div class="auth-card">
+                <h1>Entre na sua conta</h1>
+
+                <form id="login-form">
+                    <div class="auth-group">
+                        <label for="email">Email</label>
+                        <div class="input-with-icon">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="email" class="auth-input" placeholder="seu@email.com" required>
+                        </div>
+                    </div>
+
+                    <div class="auth-group">
+                        <label for="password">Senha</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" class="auth-input" placeholder="••••••••" required>
+                            <i class="fa-regular fa-eye toggle-pass" id="toggle-password"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="auth-btn">
+                        Entrar <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <div id="login-error" class="auth-error">Email ou senha incorretos.</div>
+                </form>
+
+                <div class="auth-links">
+                    <a href="#" class="auth-link">Esqueceu a senha?</a>
+                    <a href="#" class="auth-link">Não tem uma conta? <strong>Registre-se</strong></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Graphic Side -->
+        <div class="auth-graphic-side"></div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>

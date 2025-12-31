@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disputas - Fintech Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="logo.png" alt="Logo">
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="financeiro.html" class="nav-item">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <span>Financeiro</span>
+                </a>
+                <a href="extrato.html" class="nav-item">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <span>Extrato</span>
+                </a>
+                <a href="disputas.html" class="nav-item active">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Disputas</span>
+                </a>
+                <a href="integracoes.html" class="nav-item">
+                    <i class="fa-solid fa-link"></i>
+                    <span>Integrações</span>
+                </a>
+                <a href="webhooks.html" class="nav-item">
+                    <i class="fa-solid fa-circle-nodes"></i>
+                    <span>Webhooks</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Juan Be...</span>
+                        <span class="user-sub">juanbenedit...</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right-from-bracket logout-icon"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 class="page-title">Disputas</h1>
+            </header>
+
+            <div class="content-wrapper">
+
+                <!-- Top Section: Percentage + Info Rows -->
+                <div class="disputes-top-grid">
+                    <!-- Percentage Card -->
+                    <div class="percentage-card">
+                        <div class="pc-label" id="pc-label">Porcentagem em disputa</div>
+                        <div class="pc-value" id="pc-value">4,8%</div>
+                    </div>
+
+                    <!-- Info Rows -->
+                    <div class="info-rows-container">
+                        <!-- Row 1: API -->
+                        <div class="info-row">
+                            <span class="info-text">API de disputas - Otimize respostas com a nossa API
+                                exclusiva.</span>
+                            <button class="action-btn dark-btn">Acessar a documentação</button>
+                        </div>
+                        <!-- Row 2: Education -->
+                        <div class="info-row gray-bg">
+                            <span class="info-text"><i class="fa-solid fa-circle-info"></i> Acesse o nosso material
+                                educativo</span>
+                            <button class="action-btn dark-btn">Guia de disputas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls: Tabs + Search -->
+                <div class="disputes-controls">
+                    <div class="disputes-tabs">
+                        <button class="d-tab active" id="tab-disputas">Disputas</button>
+                        <button class="d-tab" id="tab-chargeback">Chargeback</button>
+                    </div>
+
+                    <div class="disputes-search">
+                        <div class="input-group search-group">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="disputes-search-input" placeholder="Digite o código da transação">
+                        </div>
+                        <button class="filter-btn dark" id="disputes-apply-btn">Aplicar Filtros</button>
+                    </div>
+                </div>
+
+                <!-- Disputes Stats Cards -->
+                <div class="disputes-stats-grid"
+                    style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px;">
+                    <div class="stat-card"
+                        style="background: #fff; border-radius: 12px; padding: 20px; border: 1px solid #e5e5e5;">
+                        <div style="color: #666; font-size: 14px; margin-bottom: 8px;">Total em Disputas</div>
+                        <div style="font-size: 28px; font-weight: 600; color: #f59e0b;" id="stat-disputas-value">R$
+                            79.126,44</div>
+                        <div style="color: #666; font-size: 13px; margin-top: 4px;" id="stat-disputas-count">584
+                            transações
+                        </div>
+                    </div>
+                    <div class="stat-card"
+                        style="background: #fff; border-radius: 12px; padding: 20px; border: 1px solid #e5e5e5;">
+                        <div style="color: #666; font-size: 14px; margin-bottom: 8px;">Total em Chargebacks</div>
+                        <div style="font-size: 28px; font-weight: 600; color: #ef4444;" id="stat-cb-value">R$ 52.587,37
+                        </div>
+                        <div style="color: #666; font-size: 13px; margin-top: 4px;" id="stat-cb-count">389 transações
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disputes Table -->
+                <div class="api-table-container" id="disputes-table-container" style="margin-top: 24px;">
+                    <table class="api-table">
+                        <thead>
+                            <tr>
+                                <th>ID da Transação</th>
+                                <th>Tipo</th>
+                                <th>Status</th>
+                                <th>Data</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody id="disputes-table-body">
+                            <!-- Rows generated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div id="disputes-pagination" class="pagination-controls" style="margin-top: 16px;"></div>
+
+                <!-- Loading State (Scoped) -->
+                <div id="disputas-loading" class="empty-list-db disputes-empty" style="display: none;">
+                    <div class="content-spinner"></div>
+                </div>
+
+                <!-- Empty State -->
+                <div id="disputas-empty-state" class="empty-list-db disputes-empty" style="display: none;">
+                    <div class="empty-icon-triangle">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <span id="empty-state-text">Nenhuma disputa encontrada</span>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

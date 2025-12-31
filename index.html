@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fintech Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="logo.png" alt="Logo">
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="financeiro.html" class="nav-item">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <span>Financeiro</span>
+                </a>
+                <a href="extrato.html" class="nav-item">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <span>Extrato</span>
+                </a>
+                <a href="disputas.html" class="nav-item">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Disputas</span>
+                </a>
+                <a href="integracoes.html" class="nav-item">
+                    <i class="fa-solid fa-link"></i>
+                    <span>Integrações</span>
+                </a>
+                <a href="webhooks.html" class="nav-item">
+                    <i class="fa-solid fa-circle-nodes"></i>
+                    <span>Webhooks</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Juan Be...</span>
+                        <span class="user-sub">juanbenedit...</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right-from-bracket logout-icon"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 class="page-title">Dashboard</h1>
+            </header>
+
+            <div class="content-wrapper">
+                <div class="welcome-section">
+                    <h2>Olá, Vouk Group LTDA !</h2>
+                    <div class="actions">
+                        <button class="action-btn" id="btn-update"><i class="fa-solid fa-rotate-right"></i>
+                            Atualizar</button>
+                        <button class="action-btn" id="btn-privacy"><i class="fa-regular fa-eye-slash"></i>
+                            <span>Ocultar dados</span></button>
+                    </div>
+                </div>
+
+                <!-- Top Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="card-header">
+                            <i class="fa-brands fa-pix"></i>
+                            <span>Pix (Total)</span>
+                        </div>
+                        <div class="card-value sensitive variable-data loading">R$ 0,00</div>
+                        <div class="card-sub sensitive">Ontem: R$ 0,00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="card-header">
+                            <i class="fa-regular fa-credit-card"></i>
+                            <span>Cartão (Total)</span>
+                        </div>
+                        <div class="card-value sensitive variable-data loading">R$ 0,00</div>
+                        <div class="card-sub sensitive">Ontem: R$ 0,00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="card-header">
+                            <i class="fa-solid fa-barcode"></i>
+                            <span>Boleto (Total)</span>
+                        </div>
+                        <div class="card-value sensitive variable-data loading">R$ 0,00</div>
+                        <div class="card-sub sensitive">Ontem: R$ 0,00</div>
+                    </div>
+                    <div class="stat-card dark-card">
+                        <div class="card-header">
+                            <i class="fa-solid fa-wallet"></i>
+                            <span>Saldo disponível</span>
+                        </div>
+                        <div class="card-value large sensitive variable-data loading">R$ 0,00</div>
+                    </div>
+                </div>
+
+                <!-- Middle Section -->
+                <div class="middle-grid">
+                    <!-- Sales Chart -->
+                    <div class="chart-section card-box">
+                        <div class="section-header">
+                            <h3>Gráfico de Vendas <span class="subtitle">(Últimos 30 Dias)</span></h3>
+                            <button class="icon-btn card-toggle-btn"><i class="fa-regular fa-eye-slash"></i>
+                                Ocultar</button>
+                        </div>
+                        <div class="chart-placeholder">
+                            <!-- Placeholder for chart area -->
+                        </div>
+                    </div>
+
+                    <!-- Company Info -->
+                    <div class="company-section card-box centered">
+                        <div class="company-icon">
+                            <i class="fa-regular fa-building"></i>
+                        </div>
+                        <h3>Vouk Group LTDA</h3>
+                        <p class="cnpj">CNPJ: 59.297.677/0001-86</p>
+                        <div class="company-stats">
+                            <div class="stat">
+                                <span class="label">Afiliados</span>
+                                <span class="val">0</span>
+                            </div>
+                            <div class="stat">
+                                <span class="label">Transações</span>
+                                <span class="val">12.167</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Section -->
+                <div class="bottom-grid">
+                    <!-- Daily Report -->
+                    <div class="daily-report-section card-box">
+                        <div class="section-header">
+                            <h3>Relatório Diário</h3>
+                            <button class="icon-btn card-toggle-btn"><i class="fa-regular fa-eye-slash"></i>
+                                Ocultar</button>
+                        </div>
+                        <div class="mini-stats-row">
+                            <div class="mini-stat">
+                                <div class="mini-header"><i class="fa-brands fa-pix"></i> Pix (Hoje)</div>
+                                <div class="mini-val sensitive variable-data loading">R$ 0,00</div>
+                            </div>
+                            <div class="mini-stat">
+                                <div class="mini-header"><i class="fa-regular fa-credit-card"></i> Cartão (Hoje)</div>
+                                <div class="mini-val sensitive variable-data loading">R$ 0,00</div>
+                            </div>
+                            <div class="mini-stat">
+                                <div class="mini-header"><i class="fa-solid fa-barcode"></i> Boleto (Hoje)</div>
+                                <div class="mini-val sensitive variable-data loading">R$ 0,00</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Average Ticket -->
+                    <div class="ticket-section card-box centered">
+                        <div class="ticket-header">Ticket médio</div>
+                        <div class="ticket-value sensitive variable-data loading">R$ 134,93</div>
+                        <div class="ticket-bars">
+                            <div class="bar" style="height: 40%"></div>
+                            <div class="bar" style="height: 70%"></div>
+                            <div class="bar" style="height: 50%"></div>
+                            <div class="bar" style="height: 90%"></div>
+                            <div class="bar" style="height: 30%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
